@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You 🐱</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ffeef2, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      transition: background 0.5s;
+    }
+
+    body.night {
+      background: linear-gradient(#1e1e2f, #2c2c3c);
+    }
+
+    .card {
+      background: white;
+      color: #444;
+      padding: 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.night .card {
+      background: #2b2b3d;
+      color: #f0f0f0;
+    }
+
+    img {
+      width: 200px;
+      max-width: 100%;
+    }
+
+    .message {
+      font-size: 16px;
+      margin: 15px 0;
+    }
+
+    .name {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      background-color: #ff8fa3;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #ff6f91;
+    }
+
+    .secondary {
+      background-color: #8faaff;
+    }
+
+    .secondary:hover {
+      background-color: #6f8fff;
+    }
+
+    #step2, #flower, #valentine, #promise {
+      display: none;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-600px); }
+    }
+
+    .hug {
+    animation: hug 1.2s ease-in-out infinite;
+    }
+
+    @keyframes hug {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="name">For you, Luna 🐾</div>
+
+  <img id="cat" src="sad-cat.png" alt="Sad Cat">
+
+  <div id="hugText" class="message" style="display:none;">
+  *sending you a warm cat hug* 🐱🤍
+  </div>
+
+
+  <div class="message" id="text">
+    I’m sorry for not updating you when I got home.<br>
+    That was my fault.
+  </div>
+
+  <button id="step1Btn" onclick="stepOne()">I’m really sorry 🐱</button>
+
+  <div id="step2">
+    <button onclick="stepTwo()">Tap for Valentine 💝</button>
+  </div>
+
+  <div id="flower">🌸</div>
+
+  <div class="message" id="valentine">
+    Happy Valentine’s Day ❤️<br>
+    You mean a lot to me.
+  </div>
+
+  <div class="message" id="promise">
+    I promise I’ll update you next time,  
+    because I care about how you feel 🤍
+  </div>
+
+  <div class="message" id="reassurance" style="display:none;">
+  I want you to know this clearly.<br><br>
+  There is no one else.<br>
+  I wasn’t meeting anyone secretly.<br>
+  I would never replace you.<br><br>
+  You’re the only one I choose, every day my luv.
+  </div>
+
+
+  <div id="forgiveSection" style="display:none;">
+
+    <div style="margin-bottom:10px;">
+      <img id="forgiveImg" src="cat-please.png" alt="Cat asking" style="width:120px;">
+    </div>
+
+      <button id="yesBtn" onclick="forgiveYes()">Yes 🐾</button>
+      <button id="noBtn" class="secondary" onclick="forgiveNo()">Not yet 😼</button>
+
+    <div id="teaseArea" style="display:none; margin-top:10px;">
+      <div id="teaseText" style="font-size:14px; opacity:0.85;"></div>
+      <button id="convinceBtn" class="secondary" style="display:none;" onclick="convinceMe()">Are you sure? 🥺</button>
+      <button id="finalYesBtn" class="secondary" style="display:none;" onclick="finalYes()">Yes please 🥺</button>
+    </div>
+
+  </div>
+
+
+  <div class="message" id="forgiveResponse" style="display:none;"></div>
+
+  <div id="love" style="
+  display:none;
+  font-size:18px;
+  margin-top:15px;
+  opacity:0;
+  transition: opacity 2s;">
+  I love you 🤍
+</div>
+
+
+  <button class="secondary" onclick="toggleNight()">🌙 Night Mode</button>
+</div>
+
+<!-- Soft background music -->
+<audio id="bgm" loop>
+  <source src="soft-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function stepOne() {
+    document.getElementById("cat").src = "happy-cat.png";
+    document.getElementById("text").innerHTML =
+      "Thank you for giving me a chance to say sorry 🐱💗";
+    document.getElementById("step1Btn").style.display = "none";
+    document.getElementById("step2").style.display = "block";
+    document.getElementById("flower").style.display = "block";
+
+    document.getElementById("bgm").volume = 0.2;
+    document.getElementById("bgm").play();
+  }
+
+  function stepTwo() {
+  document.getElementById("valentine").style.display = "block";
+  document.getElementById("promise").style.display = "block";
+  document.getElementById("reassurance").style.display = "block";
+  document.getElementById("forgiveSection").style.display = "block";
+  createHearts();
+  }
+
+  let teaseCount = 0;
+
+  function forgiveYes() {
+    document.getElementById("forgiveResponse").style.display = "block";
+    document.getElementById("teaseArea").style.display = "none";
+
+    document.getElementById("forgiveResponse").innerHTML =
+      "Thank you 🤍<br>I’ll keep choosing you and showing it every day 🐱💗";
+
+    document.getElementById("forgiveImg").src = "cat-happy.png";
+    document.getElementById("cat").classList.add("hug");
+
+   const love = document.getElementById("love");
+    love.style.display = "block";
+    setTimeout(() => { love.style.opacity = 1; }, 100);
+  }
+
+  function forgiveNo() {
+    const tease = document.getElementById("teaseText");
+    const convince = document.getElementById("convinceBtn");
+    const finalYes = document.getElementById("finalYesBtn");
+    const teaseArea = document.getElementById("teaseArea");
+
+    teaseArea.style.display = "block";
+
+    if (teaseCount === 0) {
+      tease.innerHTML = "hehe okay 😼 take your time, I’ll be right here.";
+      convince.style.display = "inline-block";
+    } else {
+      tease.innerHTML = "Hmm… still thinking? 😏";
+      convince.style.display = "none";
+      finalYes.style.display = "inline-block";
+    }
+
+    document.getElementById("forgiveImg").src = "cat-shy.png";
+    teaseCount++;
+  }
+
+  function convinceMe() {
+    const tease = document.getElementById("teaseText");
+    const finalYes = document.getElementById("finalYesBtn");
+
+    tease.innerHTML = "Are you really sure? 😏";
+    finalYes.style.display = "inline-block";
+   document.getElementById("forgiveImg").src = "cat-shy.png";
+  }
+
+  function finalYes() {
+    document.getElementById("forgiveImg").src = "cat-happy.png";
+    document.getElementById("forgiveResponse").style.display = "block";
+    document.getElementById("forgiveResponse").innerHTML =
+      "Yay! 🤍 I knew you’d come around 😸<br>I’ll keep showing up and doing better!";
+
+    document.getElementById("convinceBtn").style.display = "none";
+    document.getElementById("finalYesBtn").style.display = "none";
+
+    document.getElementById("cat").classList.add("hug");
+
+    // Fade-in "I love you"
+    const love = document.getElementById("love");
+    love.style.display = "block";
+    setTimeout(() => { love.style.opacity = 1; }, 100);
+  }
+
+
+  function toggleNight() {
+    document.body.classList.toggle("night");
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 10; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.querySelector(".card").appendChild(heart);
+    }
+  }
+  
+  function askForgiveness() {
+    document.getElementById("forgiveResponse").style.display = "block";
+    document.getElementById("hugText").style.display = "block";
+
+    document.getElementById("cat").classList.add("hug");
+
+    document.getElementById("forgiveResponse").innerHTML =
+      "Thank you for hearing me out 🤍<br>" +
+      "I’ll keep showing up and doing better for us.<br><br>" +
+      "<small>And if you’re not ready yet, I understand.</small>";
+
+    setTimeout(() => {
+      const love = document.getElementById("love");
+      love.style.display = "block";
+      love.style.opacity = 1;
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>
